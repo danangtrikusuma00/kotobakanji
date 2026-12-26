@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" class="light">
+<html lang="id" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -51,6 +51,72 @@
     ::-webkit-scrollbar-thumb {
       background: rgba(148, 163, 184, 0.4);
       border-radius: 999px;
+    }
+
+    /* ===== Kotoba & Kanji Studio: elegant black / white / blue refresh ===== */
+    :root {
+      color-scheme: dark;
+      --studio-bg: #070b14;
+      --studio-surface: #0d1422;
+      --studio-surface-2: #111c2e;
+      --studio-border: rgba(148, 163, 184, .18);
+      --studio-blue: #3b82f6;
+      --studio-blue-bright: #60a5fa;
+    }
+    html { scroll-behavior: smooth; background: var(--studio-bg); }
+    body {
+      background: var(--studio-bg) !important;
+      color: #f8fafc !important;
+      -webkit-tap-highlight-color: transparent;
+      text-rendering: optimizeLegibility;
+    }
+    /* Dark-first surfaces with crisp white text and blue accents. */
+    html.dark body { background: var(--studio-bg) !important; color: #f8fafc !important; }
+    html.dark .bg-white, html.dark .dark\:bg-slate-900 { background-color: var(--studio-surface) !important; }
+    html.dark .dark\:bg-slate-950 { background-color: var(--studio-bg) !important; }
+    html.dark .dark\:bg-slate-800 { background-color: var(--studio-surface-2) !important; }
+    html.dark .dark\:border-slate-800, html.dark .dark\:border-slate-700 { border-color: var(--studio-border) !important; }
+    html.dark .bg-indigo-600, html.dark .hover\:bg-indigo-700:hover { background-color: var(--studio-blue) !important; }
+    html.dark .dark\:text-indigo-400, html.dark .text-indigo-600, html.dark .text-indigo-700 { color: var(--studio-blue-bright) !important; }
+    html.dark .dark\:bg-indigo-950\/60 { background-color: rgba(30, 64, 175, .25) !important; }
+    html.dark .dark\:bg-slate-800\/90 { background-color: #14213a !important; }
+    html.dark input, html.dark select, html.dark textarea {
+      background-color: #0a1220 !important;
+      color: #f8fafc !important;
+      border-color: var(--studio-border) !important;
+    }
+    html.dark input::placeholder, html.dark textarea::placeholder { color: #94a3b8; }
+    button, a, input, select, textarea { touch-action: manipulation; }
+    button, a { transition: background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--studio-blue-bright); outline-offset: 3px;
+    }
+    .tab-panel:not(.hidden) { animation: studio-enter .32s ease both; }
+    .tab-btn { min-height: 42px; }
+    .mode-btn { min-height: 40px; }
+    #fc-card-wrapper { -webkit-user-select: none; user-select: none; }
+    #fc-card-wrapper:hover #fc-card-inner { filter: drop-shadow(0 12px 24px rgba(37, 99, 235, .12)); }
+    .shadow-sm { box-shadow: 0 8px 24px rgba(0, 0, 0, .16) !important; }
+    @keyframes studio-enter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 15px; }
+      header .max-w-5xl { padding-left: 14px; padding-right: 14px; }
+      main { padding: 16px 12px !important; }
+      header nav { scrollbar-width: none; }
+      header nav::-webkit-scrollbar { display: none; }
+      .tab-btn { padding: 10px 13px !important; font-size: 13px !important; }
+      #fc-card-inner { min-height: 260px; }
+      #fc-front-text { font-size: clamp(2rem, 10vw, 3rem); }
+      #fc-prev, #fc-next { min-height: 46px; padding-left: 8px; padding-right: 8px; }
+      #fc-flip-btn { min-height: 46px; padding-left: 16px; padding-right: 16px; }
+      #toast-container { right: 0; bottom: 12px; padding-left: 12px; padding-right: 12px; }
+      input, select, textarea { max-width: 100%; font-size: 16px !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
@@ -1399,7 +1465,7 @@
     // =========================================================================
     document.addEventListener('DOMContentLoaded', async () => {
       // Muat tema & data terpisah dari localStorage
-      const savedTheme = localStorage.getItem(STORAGE_KEYS.theme) || 'light';
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.theme) || 'dark';
       applyTheme(savedTheme);
       state.data.kotoba = loadData('kotoba');
       state.data.kanji = loadData('kanji');
